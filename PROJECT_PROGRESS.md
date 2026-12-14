@@ -1,7 +1,7 @@
 # TOKYO TUTOR — PROJECT PROGRESS
 
 Останнє оновлення: 2026-12-14
-Поточний етап: Етап 1 — Планування та підготовка (далі крок 1.2: каркас Frontend)
+Поточний етап: Етап 1 — Планування та підготовка (далі крок 1.4: SQLite та Prisma)
 
 Статуси: `NOT STARTED` · `IN PROGRESS` · `TESTING` · `COMPLETED`
 
@@ -12,9 +12,9 @@
 - COMPLETED — Затвердити технічне завдання
 - COMPLETED — Спроєктувати архітектуру
 - COMPLETED — Створити GitHub-репозиторій
-- NOT STARTED — Підготувати структуру проєкту
-- NOT STARTED — Налаштувати Frontend
-- NOT STARTED — Налаштувати Backend
+- COMPLETED — Підготувати структуру проєкту
+- COMPLETED — Налаштувати Frontend
+- COMPLETED — Налаштувати Backend
 - NOT STARTED — Підключити SQLite та Prisma
 
 ## Етап 2. Авторизація та користувачі
@@ -88,15 +88,15 @@
 
 ## Журнал
 
-**Що зроблено:** проаналізовано ТЗ, затверджено архітектуру; створено приватний репозиторій `tokyo-tutor` на GitHub, виконано перший push (2 коміти).
+**Що зроблено:** проаналізовано ТЗ, затверджено архітектуру; створено приватний репозиторій `tokyo-tutor` на GitHub, виконано перший push; створено каркас Frontend (React + TypeScript + Vite, `client/`) і Backend (Express + TypeScript, `server/`).
 
-**Створені файли:** `.gitignore`, `PROJECT_PROGRESS.md`
+**Створені файли:** `.gitignore`, `PROJECT_PROGRESS.md`, `client/` (шаблон Vite), `server/package.json`, `server/tsconfig.json`, `server/src/index.ts`
 
 **Змінені файли:** —
 
-**Що працює:** підключення до GitHub, `git push` проходить. Коду застосунку ще немає.
+**Що працює:** підключення до GitHub (SSH); Frontend відкривається на `localhost:5173` (сторінка Vite + React з лічильником); Backend відповідає на `GET /api/health` на `localhost:3000`. Бізнес-логіки ще немає.
 
-**Що потрібно протестувати:** —
+**Що потрібно протестувати:** зв'язок Frontend → Backend (запити з `localhost:5173` до `localhost:3000`) ще не налаштований.
 
 ## Відкриті питання
 
@@ -124,4 +124,4 @@
 
 ## Наступний крок
 
-Крок 1.2: каркас Frontend (React + TypeScript + Vite) у папці `client/`.
+Крок 1.4: підключити SQLite та Prisma у `server/`.
