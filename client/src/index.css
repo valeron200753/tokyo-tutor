@@ -54,31 +54,7 @@
 
 /* 2. Dark theme */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
 
-    --bg: #191B19;
-    --surface: #222521;
-    --surface-secondary: #2B2E29;
-
-    --text-primary: #E9E5DC;
-    --text-secondary: #A6A397;
-    --text-muted: #77776E;
-
-    --accent: #C38A6C;
-    --accent-hover: #D19A7D;
-    --accent-soft: #3A2E27;
-
-    --border: #383A34;
-
-    --success: #A0AA8E;
-    --danger: #D17C70;
-
-    --shadow:
-      0 12px 35px rgba(0, 0, 0, 0.18);
-  }
-}
 
 /* 3. Manual theme support */
 

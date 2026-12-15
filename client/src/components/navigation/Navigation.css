@@ -114,3 +114,16 @@
     font-size: 10px;
   }
 }
+
+
+/* Приховуємо навігацію, коли відкрита клавіатура */
+@media (max-width: 640px) {
+  body:has(.schedule-create-form input:focus) .navigation {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(120%);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+}

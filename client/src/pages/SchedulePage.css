@@ -122,3 +122,142 @@
     flex: 1;
   }
 }
+
+
+
+
+/* Форма створення вільного часу */
+.schedule-create {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+  padding: 22px 24px;
+  box-sizing: border-box;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.schedule-create h3 {
+  margin: 0 0 18px;
+  color: var(--text-primary);
+}
+
+.schedule-create-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.schedule-form-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.schedule-form-field input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 16px;
+}
+
+.schedule-form-times {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+}
+
+.schedule-form-times .schedule-form-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.schedule-form-submit {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 18px;
+  color: var(--text-primary);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.schedule-form-submit:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.schedule-form-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.schedule-form-field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Повідомлення порожнього розкладу */
+.schedule-empty-teacher {
+  margin: 0 0 20px;
+}
+
+.schedule-empty-teacher h3 {
+  margin: 0 0 8px;
+}
+
+.schedule-empty-teacher span {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .schedule-create {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .schedule-create {
+    padding: 12px;
+  }
+}
+
+
+
+.schedule-form-field input[type="date"],
+.schedule-form-field input[type="time"],
+.schedule-form-field input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+}

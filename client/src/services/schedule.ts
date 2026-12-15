@@ -27,3 +27,34 @@ export async function getSchedule(): Promise<ScheduleSlot[]> {
 
   return data.schedule
 }
+
+// Створюємо новий вільний часовий слот
+export async function createSchedule(
+  startsAt: string,
+  endsAt: string,
+  note: string,
+  initData: string
+): Promise<ScheduleSlot> {
+  const response = await fetch('/api/schedule', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Telegram-Init-Data': initData,
+    },
+    body: JSON.stringify({
+      startsAt,
+      endsAt,
+      note,
+    }),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok || !data.success) {
+    throw new Error(
+      data.error || 'Не вдалося створити часовий слот'
+    )
+  }
+
+  return data.schedule
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import WebApp from '@twa-dev/sdk'
+import { getTelegramWebApp, getTelegramInitData } from './utils/telegram'
 import './App.css'
 import HomePage from './pages/HomePage'
 import SchedulePage from './pages/SchedulePage'
@@ -57,8 +57,11 @@ const authStarted = useRef(false)
 
   authStarted.current = true
 
-  const initData = WebApp.initData
+ const telegram = getTelegramWebApp()
+const initData = getTelegramInitData()
 
+telegram?.ready()
+telegram?.expand()
   if (!initData) {
     setAuthLoading(false)
     return
@@ -93,35 +96,25 @@ const authStarted = useRef(false)
 
   // Відстежуємо зміни системної теми
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      '(prefers-color-scheme: dark)'
-    )
+  const mediaQuery = window.matchMedia(
+    '(prefers-color-scheme: dark)'
+  )
 
-    const updateSystemTheme = () => {
-      setSystemTheme(getSystemTheme())
-    }
+  const telegram = getTelegramWebApp()
 
-    mediaQuery.addEventListener('change', updateSystemTheme)
+  const updateSystemTheme = () => {
+    setSystemTheme(getSystemTheme())
+  }
 
-    // Підписуємося на зміни теми Telegram, якщо SDK підтримує подію
-    const canListenTelegram =
-      typeof WebApp.onEvent === 'function'
+  mediaQuery.addEventListener('change', updateSystemTheme)
 
-    if (canListenTelegram) {
-      WebApp.onEvent('themeChanged', updateSystemTheme)
-    }
+  telegram?.onEvent('themeChanged', updateSystemTheme)
 
-    return () => {
-      mediaQuery.removeEventListener('change', updateSystemTheme)
-
-      if (
-        canListenTelegram &&
-        typeof WebApp.offEvent === 'function'
-      ) {
-        WebApp.offEvent('themeChanged', updateSystemTheme)
-      }
-    }
-  }, [])
+  return () => {
+    mediaQuery.removeEventListener('change', updateSystemTheme)
+    telegram?.offEvent('themeChanged', updateSystemTheme)
+  }
+}, [])
 
   return (
     <main className="app">
@@ -186,9 +179,9 @@ const authStarted = useRef(false)
 {activePage === 'home' ? (
   <HomePage />
 ) : activePage === 'schedule' ? (
-  <SchedulePage />
+  <SchedulePage userRole={user?.role ?? ''} />
 ) : activePage === 'lessons' ? (
-  <LessonsPage />
+  <LessonsPage userRole={user?.role ?? ''} />
 ) : activePage === 'tasks' ? (
   <TasksPage />
 ) : (

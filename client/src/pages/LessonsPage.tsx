@@ -1,11 +1,13 @@
 
 import './LessonsPage.css'
 import { useEffect, useState } from 'react'
-import WebApp from '@twa-dev/sdk'
+import { getTelegramInitData } from '../utils/telegram'
 import {
   getLessons,
+  updateLessonStatus,
   type Lesson,
 } from '../services/lessons'
+
 
 // Перекладаємо статус уроку для інтерфейсу
 function getStatusLabel(status: Lesson['status']) {
@@ -47,16 +49,21 @@ function formatTime(date: string, duration: number) {
   return `${formatter.format(start)} — ${formatter.format(end)}`
 }
 
-function LessonsPage() {
+interface LessonsPageProps {
+  userRole: string
+}
+
+function LessonsPage({ userRole }: LessonsPageProps) {
   const [lessons, setLessons] = useState<Lesson[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
+const [processingId, setProcessingId] = useState<number | null>(null)
+const [actionError, setActionError] = useState('')
   useEffect(() => {
     let isActive = true
 
     async function loadLessons() {
-      const initData = WebApp.initData
+      const initData = getTelegramInitData()
 
       // Перевіряємо, чи відкритий застосунок через Telegram
       if (!initData) {
@@ -93,6 +100,36 @@ function LessonsPage() {
     }
   }, [])
 
+
+  async function handleLessonStatus(
+  lessonId: number,
+  status: 'CONFIRMED' | 'REJECTED'
+) {
+  const initData = getTelegramInitData()
+
+  if (!initData) {
+    setActionError('Потрібна авторизація через Telegram.')
+    return
+  }
+
+  try {
+    setProcessingId(lessonId)
+    setActionError('')
+
+    await updateLessonStatus(lessonId, status, initData)
+
+    const updatedLessons = await getLessons(initData)
+    setLessons(updatedLessons)
+  } catch (err) {
+    setActionError(
+      err instanceof Error
+        ? err.message
+        : 'Не вдалося змінити статус уроку'
+    )
+  } finally {
+    setProcessingId(null)
+  }
+}
   return (
     <section className="dashboard">
       <div className="section-heading">
@@ -102,6 +139,11 @@ function LessonsPage() {
 
       <div className="dashboard-card">
         <p>ІСТОРІЯ НАВЧАННЯ</p>
+        {actionError && (
+  <div className="lesson-action-error">
+    {actionError}
+  </div>
+)}
 
         {loading && (
           <h3>Завантажуємо уроки...</h3>
@@ -146,8 +188,10 @@ function LessonsPage() {
                   </span>
 
                   <span className="lesson-teacher">
-                    Викладач: {lesson.teacher.name}
-                  </span>
+  {userRole === 'TEACHER'
+    ? `Учень: ${lesson.student.name}`
+    : `Викладач: ${lesson.teacher.name}`}
+</span>
 
                   {lesson.price !== null && (
                     <span className="lesson-price">
@@ -161,6 +205,25 @@ function LessonsPage() {
                 >
                   {getStatusLabel(lesson.status)}
                 </span>
+                {userRole === 'TEACHER' && lesson.status === 'PENDING' && (
+  <div className="lesson-actions">
+    <button
+      className="lesson-confirm-button"
+      disabled={processingId === lesson.id}
+      onClick={() => handleLessonStatus(lesson.id, 'CONFIRMED')}
+    >
+      {processingId === lesson.id ? 'Обробка...' : 'Підтвердити'}
+    </button>
+
+    <button
+      className="lesson-reject-button"
+      disabled={processingId === lesson.id}
+      onClick={() => handleLessonStatus(lesson.id, 'REJECTED')}
+    >
+      Відхилити
+    </button>
+  </div>
+)}
               </article>
             ))}
           </div>

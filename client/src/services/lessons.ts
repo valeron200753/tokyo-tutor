@@ -84,3 +84,42 @@ export async function bookLesson(
 
   return data.lesson
 }
+
+// Формат відповіді після зміни статусу
+interface UpdateLessonStatusResponse {
+  success: boolean
+  message?: string
+  lesson?: {
+    id: number
+    status: LessonStatus
+  }
+  error?: string
+}
+
+// Підтверджуємо або відхиляємо заявку
+export async function updateLessonStatus(
+  lessonId: number,
+  status: 'CONFIRMED' | 'REJECTED',
+  initData: string
+): Promise<void> {
+  const response = await fetch(
+    `/api/lessons/${lessonId}/status`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Telegram-Init-Data': initData,
+      },
+      body: JSON.stringify({ status }),
+    }
+  )
+
+  const data: UpdateLessonStatusResponse =
+    await response.json()
+
+  if (!response.ok || !data.success) {
+    throw new Error(
+      data.error || 'Не вдалося змінити статус заняття'
+    )
+  }
+}
