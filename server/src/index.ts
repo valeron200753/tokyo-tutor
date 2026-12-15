@@ -1,11 +1,14 @@
 import "dotenv/config";
 import express from "express";
 import { prisma } from "./lib/prisma.js";
+import usersRouter from "./routes/users.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
+
+app.use("/api/users", usersRouter);
 
 app.get("/api/health", async (_req, res) => {
   try {

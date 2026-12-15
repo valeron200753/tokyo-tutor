@@ -1,0 +1,19 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#F4F1EA"/>
+
+  <!-- First T -->
+  <path
+    d="M10 14H38V21H27.5V50H20.5V21H10V14Z"
+    fill="#292A26"
+  />
+
+  <!-- Second T -->
+  <path
+    d="M29 28H56V35H46V50H39V35H29V28Z"
+    fill="#292A26"
+  />
+
+  <!-- Brand accent -->
+  <rect x="49" y="46" width="6" height="6" rx="1.5" fill="#A9684D"/>
+</svg>
