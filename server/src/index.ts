@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import { prisma } from "./lib/prisma.js";
 import usersRouter from "./routes/users.js";
+import scheduleRouter from "./routes/schedule.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -9,6 +10,8 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(express.json());
 
 app.use("/api/users", usersRouter);
+
+app.use("/api/schedule", scheduleRouter);
 
 app.get("/api/health", async (_req, res) => {
   try {

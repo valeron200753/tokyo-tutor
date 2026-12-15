@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import WebApp from '@twa-dev/sdk'
 import './App.css'
 import HomePage from './pages/HomePage'
@@ -18,6 +17,10 @@ import {
   type ThemePreference,
 } from './utils/theme'
 
+import {
+  authenticateUser,
+  type User,
+} from './services/users'
 function getInitialPreference(): ThemePreference {
   const saved = localStorage.getItem('tokyo-tutor-theme')
 
@@ -37,10 +40,47 @@ function App() {
 
   const [activePage, setActivePage] = useState<Page>('home')
 
+  const [user, setUser] = useState<User | null>(null)
+
+const [authLoading, setAuthLoading] = useState(true)
+
+const [authError, setAuthError] = useState<string | null>(null)
+
+const authStarted = useRef(false)
   // Визначаємо кінцеву тему
   const theme: Theme =
     preference === 'system' ? systemTheme : preference
 
+
+    useEffect(() => {
+  if (authStarted.current) return
+
+  authStarted.current = true
+
+  const initData = WebApp.initData
+
+  if (!initData) {
+    setAuthLoading(false)
+    return
+  }
+
+  authenticateUser(initData)
+    .then((authenticatedUser) => {
+      setUser(authenticatedUser)
+    })
+    .catch((error: unknown) => {
+      console.error('Authentication error:', error)
+
+      setAuthError(
+        error instanceof Error
+          ? error.message
+          : 'Не вдалося авторизувати користувача'
+      )
+    })
+    .finally(() => {
+      setAuthLoading(false)
+    })
+}, [])
   // Застосовуємо тему
   useEffect(() => {
     applyTheme(theme)
@@ -152,7 +192,11 @@ function App() {
 ) : activePage === 'tasks' ? (
   <TasksPage />
 ) : (
-  <ProfilePage />
+   <ProfilePage
+    user={user}
+    loading={authLoading}
+    error={authError}
+  />
 )}
 
 

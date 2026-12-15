@@ -1,5 +1,16 @@
+import type { User } from '../services/users'
 
-function ProfilePage() {
+interface ProfilePageProps {
+  user: User | null
+  loading: boolean
+  error: string | null
+}
+
+function ProfilePage({
+  user,
+  loading,
+  error,
+}: ProfilePageProps) {
   return (
     <section className="dashboard">
       <div className="section-heading">
@@ -10,12 +21,28 @@ function ProfilePage() {
       <div className="dashboard-card">
         <p>ОСОБИСТИЙ КАБІНЕТ</p>
 
-        <h3>Твій профіль</h3>
+        {loading ? (
+          <h3>Завантаження профілю...</h3>
+        ) : error ? (
+          <h3>{error}</h3>
+        ) : user ? (
+          <>
+            <h3>{user.name}</h3>
 
-        <span>
-          Тут відображатимуться особиста інформація,
-          налаштування облікового запису та навчальні дані.
-        </span>
+            <span>
+              Роль: {user.role === 'STUDENT' ? 'Учень' : user.role}
+            </span>
+          </>
+        ) : (
+          <>
+            <h3>Профіль поки недоступний</h3>
+
+            <span>
+              Відкрий TOKYO TUTOR через Telegram,
+              щоб авторизуватися та побачити свої дані.
+            </span>
+          </>
+        )}
       </div>
     </section>
   )
