@@ -2,6 +2,14 @@
 import { useEffect, useState } from 'react'
 import WebApp from '@twa-dev/sdk'
 import './App.css'
+import HomePage from './pages/HomePage'
+import SchedulePage from './pages/SchedulePage'
+import LessonsPage from './pages/LessonsPage'
+import TasksPage from './pages/TasksPage'
+import ProfilePage from './pages/ProfilePage'
+import Navigation, {
+  type Page,
+} from './components/navigation/Navigation'
 
 import {
   getSystemTheme,
@@ -26,6 +34,8 @@ function App() {
   )
 
   const [systemTheme, setSystemTheme] = useState<Theme>(getSystemTheme)
+
+  const [activePage, setActivePage] = useState<Page>('home')
 
   // Визначаємо кінцеву тему
   const theme: Theme =
@@ -124,33 +134,29 @@ function App() {
         </div>
       </header>
 
-      <section className="welcome">
-        <p className="welcome-label">ВАШ НАВЧАЛЬНИЙ ПРОСТІР</p>
+          <Navigation
+      activePage={activePage}
+      onNavigate={setActivePage}
+    />
 
-        <h1>
-          Навчайся.
-          <br />
-          Розвивайся<span>.</span>
-        </h1>
 
-        <p className="welcome-description">
-          Уроки, розклад та домашні завдання —
-          усе в одному місці.
-        </p>
-      </section>
 
-      <section className="dashboard">
-        <div className="section-heading">
-          <h2>Мій простір</h2>
-          <span>01 / DASHBOARD</span>
-        </div>
 
-        <div className="dashboard-card">
-          <p>НАСТУПНИЙ УРОК</p>
-          <h3>Поки немає запланованих уроків</h3>
-          <span>Тут з'явиться інформація про твоє заняття.</span>
-        </div>
-      </section>
+
+{activePage === 'home' ? (
+  <HomePage />
+) : activePage === 'schedule' ? (
+  <SchedulePage />
+) : activePage === 'lessons' ? (
+  <LessonsPage />
+) : activePage === 'tasks' ? (
+  <TasksPage />
+) : (
+  <ProfilePage />
+)}
+
+
+
 
       <footer className="footer">
         <span>TOKYO TUTOR</span>
