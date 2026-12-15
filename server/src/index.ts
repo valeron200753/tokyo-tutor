@@ -3,6 +3,7 @@ import express from "express";
 import { prisma } from "./lib/prisma.js";
 import usersRouter from "./routes/users.js";
 import scheduleRouter from "./routes/schedule.js";
+import lessonsRouter from "./routes/lessons.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -12,6 +13,8 @@ app.use(express.json());
 app.use("/api/users", usersRouter);
 
 app.use("/api/schedule", scheduleRouter);
+
+app.use("/api/lessons", lessonsRouter);
 
 app.get("/api/health", async (_req, res) => {
   try {
