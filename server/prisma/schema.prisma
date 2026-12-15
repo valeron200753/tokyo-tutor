@@ -1,0 +1,70 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  telegramId   String?  @unique
+  name         String
+  email        String?  @unique
+  passwordHash String?
+  role         String   @default("STUDENT")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  taughtLessons  Lesson[]   @relation("TeacherLessons")
+  learnedLessons Lesson[]   @relation("StudentLessons")
+  schedule       Schedule[]
+  tasks          Task[]
+}
+
+model Lesson {
+  id              Int      @id @default(autoincrement())
+  title           String   @default("Індивідуальний урок")
+  startsAt        DateTime
+  durationMinutes Int      @default(60)
+  price           Int?
+  status          String   @default("PENDING")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  teacherId Int
+  studentId Int
+
+  teacher User @relation("TeacherLessons", fields: [teacherId], references: [id])
+  student User @relation("StudentLessons", fields: [studentId], references: [id])
+  tasks   Task[]
+}
+
+model Schedule {
+  id        Int      @id @default(autoincrement())
+  startsAt  DateTime
+  endsAt    DateTime
+  status    String   @default("AVAILABLE")
+  note      String?
+  createdAt DateTime @default(now())
+
+  teacherId Int
+  teacher   User @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  userId   Int
+  lessonId Int?
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+}
+
