@@ -1,0 +1,97 @@
+
+.lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lesson-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.lesson-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.lesson-date {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.lesson-info h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.lesson-time,
+.lesson-teacher,
+.lesson-price {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.lesson-price {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.lesson-status {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.lesson-status-pending {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lesson-status-confirmed {
+  color: var(--success);
+  background: var(--surface);
+}
+
+.lesson-status-rejected {
+  color: var(--danger);
+  background: var(--surface);
+}
+
+@media (max-width: 600px) {
+  .lesson-item {
+    align-items: flex-start;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .lesson-info h3 {
+    font-size: 17px;
+  }
+
+  .lesson-status {
+    font-size: 10px;
+  }
+}

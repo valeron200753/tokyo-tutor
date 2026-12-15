@@ -4,51 +4,70 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px;
-  margin: 0 0 48px;
+
+  max-width: 900px;
+  margin: 24px auto 48px;
+  padding: 9px;
+
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+
+  box-shadow: 0 8px 28px rgb(0 0 0 / 4%);
 }
 
 .navigation-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   flex: 1;
   min-width: 0;
+
   padding: 13px 16px;
-  border: none;
+
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
+
   background: transparent;
   color: var(--text-secondary);
+
   font: inherit;
   cursor: pointer;
+
   transition:
     background 0.2s ease,
     color 0.2s ease,
+    border-color 0.2s ease,
     transform 0.2s ease;
 }
 
 .navigation-item:hover {
   background: var(--surface-secondary);
   color: var(--text-primary);
+  transform: translateY(-1px);
 }
 
 .navigation-item.active {
   background: var(--accent-soft);
   color: var(--accent);
+  border-color: var(--border);
 }
 
 .navigation-icon {
-  font-size: 20px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navigation-icon svg {
+  display: block;
 }
 
 .navigation-label {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 550;
   white-space: nowrap;
 }
 
@@ -61,17 +80,22 @@
   .navigation {
     position: fixed;
     z-index: 100;
+
     right: 16px;
     bottom: 16px;
     left: 16px;
+
     justify-content: space-around;
     gap: 2px;
-    padding: 8px 4px;
+
     margin: 0;
+    padding: 8px 4px;
+
     border-radius: 20px;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 14%);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   .navigation-item {
@@ -81,8 +105,9 @@
     border-radius: 14px;
   }
 
-  .navigation-icon {
-    font-size: 21px;
+  .navigation-icon svg {
+    width: 22px;
+    height: 22px;
   }
 
   .navigation-label {
